@@ -1,0 +1,109 @@
+const pathCanvas = document.querySelector("#path")
+const ctx = pathCanvas.getContext("2d")
+const options = {
+  start: [33,25,58,58],//x,y,w,h
+  end: [1752,1010,153,63],
+  pathImg: "media/path.png",
+  displayImg: "media/display.png",
+}
+let state = {
+  failed: true,
+  lastCoordinates: undefined,
+}
+function interpolate(e) {
+  let coordinates = [Math.floor(e.offsetX), Math.floor(e.offsetY)]
+  
+  //check for starting
+  if(state.failed){
+    let x = coordinates[0]-options.start[0]
+    let y = coordinates[1]-options.start[1]
+    if(
+      x<options.start[2]&&
+      y<options.start[3]&&
+      x>0&&
+      y>0
+    ){
+      beginAttempt()
+    }
+    return
+  }
+
+  if (state.lastCoordinates === undefined) state.lastCoordinates = coordinates
+  const diff = [
+    coordinates[0]-state.lastCoordinates[0],
+    coordinates[1]-state.lastCoordinates[1]
+  ]
+  if(Math.abs(diff[0]>2) || Math.abs(diff[1]>2)){ 
+    //some pixels are skipped
+    let hypot = Math.floor(Math.hypot(diff[0],diff[1]))
+
+    for (let i=1; i<hypot; i++){
+      let point = [
+        Math.floor(state.lastCoordinates[0] + ( i*diff[0] / hypot )),
+        Math.floor(state.lastCoordinates[1] + ( i*diff[1] / hypot )),
+      ]
+      if(probe(point))return
+    }
+  }
+  state.lastCoordinates = coordinates
+  probe(coordinates)
+}
+
+function probe(point){
+  //looking at wether or not you should fail
+  let color = ctx.getImageData(point[0], point[1], 1, 1).data
+  if(color[0]===0){//since it's black and white this is the only needed data point
+    fail(point)
+    return true
+  }
+  else {
+    aura.draw(point)
+  }
+  //check for winning
+  let x = point[0]-options.end[0]
+  let y = point[1]-options.end[1]
+  if(
+    x<options.end[2]&&
+    y<options.end[3]&&
+    x>0&&
+    y>0
+  ){
+    alert("winner")
+  }
+}
+
+function fail(point){
+  state.failed = true
+  state.lastCoordinates = undefined
+  drawBLOOD(point)
+  document.querySelector("#aura").classList.add("failedHUE")
+
+}
+
+
+function setupCanvas(){
+  pathCanvas.addEventListener("pointermove",(e)=>{interpolate(e)})
+  const img1 = new Image()
+  img1.onload = () => {
+    ctx.drawImage(img1,0,0,pathCanvas.clientWidth, pathCanvas.clientHeight)
+  }
+  img1.src = options.pathImg
+
+
+  let ctx2 = document.querySelector("#display").getContext("2d")
+  const img2 = new Image()
+  img2.onload = () => {
+    ctx2.drawImage(img2,0,0,pathCanvas.clientWidth, pathCanvas.clientHeight)
+  }
+  img2.src = options.displayImg
+}
+function beginAttempt(){
+ state.failed = false
+ aura.reset()
+ document.querySelector("#aura").classList.remove("failedHUE")
+ console.log("hi")
+}
+function init(){
+  setupCanvas()
+}
+init()

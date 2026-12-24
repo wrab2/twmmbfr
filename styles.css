@@ -1,0 +1,27 @@
+body {
+  background-color: gray;
+  margin: 0;
+  padding: 0;
+}
+canvas {
+  margin: 0;
+  padding: 0;
+  position: absolute;
+}
+#path {
+  opacity: 0;
+}
+#display {
+  image-rendering: crisp-edges;
+  pointer-events: none;
+  z-index: 3;
+}
+#aura {
+  image-rendering: crisp-edges;
+  pointer-events: none;
+  background-color: white;
+  z-index: 2;
+}
+.failedHUE{
+  filter: hue-rotate(215deg);
+}
