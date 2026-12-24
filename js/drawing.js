@@ -70,33 +70,33 @@ class Aura {
 }
 let aura = new Aura
 function drawBLOOD(point){
-    let a = document.querySelector("#display").getContext("2d")
-    a.lineWidth = 1
-    a.strokeStyle = "#7e040420"
+  let a = document.querySelector("#display").getContext("2d")
+  a.lineWidth = 1
+  a.strokeStyle = "#7e040420"
 
-    const colordata = ctx.getImageData(point[0]-aura.radius, point[1]-aura.radius, aura.diameter, aura.diameter).data
-    let corner = [point[0]-aura.radius, point[1]-aura.radius]
+  const colordata = ctx.getImageData(point[0]-aura.radius, point[1]-aura.radius, aura.diameter, aura.diameter).data
+  let corner = [point[0]-aura.radius, point[1]-aura.radius]
 
-    let resumeAt = 0
-    let order = 0
-    aura.rayCoords.forEach((e)=>{
-      if(order>=resumeAt){
+  let resumeAt = 0
+  let order = 0
+  aura.rayCoords.forEach((e)=>{
+    if(order>=resumeAt){
 
-        //skip the ray we hit the white
-        if((colordata[e*4])!==0){
-          for(const ray of aura.raySizes){
-            if(ray>order){
-              resumeAt = ray
-              break
-            }
+      //skip the ray we hit the white
+      if((colordata[e*4])>50){
+        for(const ray of aura.raySizes){
+          if(ray>order){
+            resumeAt = ray
+            break
           }
-        } else {
-        //draw a dot
-          if(e%aura.diameter===-10)console.log("asdfdff")
-          a.strokeRect(corner[0]+e%aura.diameter, corner[1]+Math.floor(e/aura.diameter), 1, 1);
         }
-
+      } else {
+      //draw a dot
+        if(e%aura.diameter===-10)console.log("asdfdff")
+        a.strokeRect(corner[0]+e%aura.diameter, corner[1]+Math.floor(e/aura.diameter), 1, 1);
       }
-      order++
-    })
+
+    }
+    order++
+  })
 }
