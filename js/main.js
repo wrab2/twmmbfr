@@ -52,7 +52,8 @@ function interpolate(e) {
 function probe(point){
   //looking at wether or not you should fail
   let color = ctx.getImageData(point[0], point[1], 1, 1).data
-  if(color[0]===0){//since it's black and white this is the only needed data point
+  if(color[0]<50){
+    //since it's black and white this is the only needed data point
     fail(point)
     return true
   }
