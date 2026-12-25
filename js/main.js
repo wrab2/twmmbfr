@@ -5,12 +5,15 @@ const options = {
   end: [1752,1010,153,63],
   pathImg: "media/path.png",
   displayImg: "media/display.png",
+  localStorageKey: "twmmbfr_state",
 }
 let state = {
-  failed: true,
+  failed: false,
   lastCoordinates: undefined,
+  paused: false,
 }
 function interpolate(e) {
+  if (state.paused) return
   let coordinates = [Math.floor(e.offsetX), Math.floor(e.offsetY)]
   
   //check for starting
@@ -73,14 +76,20 @@ function probe(point){
   }
 }
 
+function beginAttempt(){
+ state.failed = false
+ aura.reset()
+ document.querySelector("#aura").classList.remove("failedHUE")
+}
+
 function fail(point){
   state.failed = true
   state.lastCoordinates = undefined
-  drawBLOOD(point)
+  clearInterval(saveLoop)
+	save({from: "fail"})
+  aura.drawBLOOD(point)
   document.querySelector("#aura").classList.add("failedHUE")
-
 }
-
 
 function setupCanvas(){
   pathCanvas.addEventListener("pointermove",(e)=>{interpolate(e)})
@@ -98,13 +107,9 @@ function setupCanvas(){
   }
   img2.src = options.displayImg
 }
-function beginAttempt(){
- state.failed = false
- aura.reset()
- document.querySelector("#aura").classList.remove("failedHUE")
- console.log("hi")
-}
+
 function init(){
+  setupLocalStorage()
   setupCanvas()
+  setInterval(()=>{save({from: "loop"})},3000)
 }
-init()

@@ -55,7 +55,6 @@ class Aura {
           }
         } else {
         //draw a dot
-          if(e%this.diameter===-10)console.log("asdfdff")
           this.ctx.strokeRect(corner[0]+e%this.diameter, corner[1]+Math.floor(e/this.diameter), 1, 1);
         }
 
@@ -67,36 +66,35 @@ class Aura {
   reset() {
     this.ctx.clearRect(0,0,this.canvas.clientWidth, this.canvas.clientHeight)
   }
+  drawBLOOD(point){
+    let a = document.querySelector("#display").getContext("2d")
+    a.lineWidth = 1
+    a.strokeStyle = "#7e040420"
+
+    const colordata = ctx.getImageData(point[0]-this.radius, point[1]-this.radius, this.diameter, this.diameter).data
+    let corner = [point[0]-this.radius, point[1]-this.radius]
+
+    let resumeAt = 0
+    let order = 0
+    this.rayCoords.forEach((e)=>{
+      if(order>=resumeAt){
+
+        //skip the ray we hit the white
+        if((colordata[e*4])>50){
+          for(const ray of this.raySizes){
+            if(ray>order){
+              resumeAt = ray
+              break
+            }
+          }
+        } else {
+        //draw a dot
+          a.strokeRect(corner[0]+e%this.diameter, corner[1]+Math.floor(e/this.diameter), 1, 1);
+        }
+
+      }
+      order++
+    })
+  }
 }
 let aura = new Aura
-function drawBLOOD(point){
-  let a = document.querySelector("#display").getContext("2d")
-  a.lineWidth = 1
-  a.strokeStyle = "#7e040420"
-
-  const colordata = ctx.getImageData(point[0]-aura.radius, point[1]-aura.radius, aura.diameter, aura.diameter).data
-  let corner = [point[0]-aura.radius, point[1]-aura.radius]
-
-  let resumeAt = 0
-  let order = 0
-  aura.rayCoords.forEach((e)=>{
-    if(order>=resumeAt){
-
-      //skip the ray we hit the white
-      if((colordata[e*4])>50){
-        for(const ray of aura.raySizes){
-          if(ray>order){
-            resumeAt = ray
-            break
-          }
-        }
-      } else {
-      //draw a dot
-        if(e%aura.diameter===-10)console.log("asdfdff")
-        a.strokeRect(corner[0]+e%aura.diameter, corner[1]+Math.floor(e/aura.diameter), 1, 1);
-      }
-
-    }
-    order++
-  })
-}

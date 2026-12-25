@@ -7,6 +7,8 @@ canvas {
   margin: 0;
   padding: 0;
   position: absolute;
+  top: 0;
+  left: 0;
 }
 #path {
   opacity: 0;
@@ -24,4 +26,25 @@ canvas {
 }
 .failedHUE{
   filter: hue-rotate(215deg);
+}
+#pause_indication {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  transform-origin: 50% 50%;
+  animation-duration: 3s;
+  animation-name: rotate_pause_indication;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes rotate_pause_indication {
+  from {
+    rotate: 0;
+  }
+  to {
+    rotate: 420deg;
+  }
 }
