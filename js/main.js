@@ -78,8 +78,10 @@ function probe(point){
     y>0
   ){
     alert("winner!\n"+ "time: "+ formatTime(state.attempTime))
-    state.bestTime = state.attempTime
-    save()
+    if(state.bestTime===0 || state.bestTime>state.attempTime){
+      state.bestTime = state.attempTime
+      save()
+    }
     state.won = true
   }
 }
