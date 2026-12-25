@@ -84,6 +84,7 @@ function beginAttempt(){
   state.failed = false
   aura.reset()
   document.querySelector("#aura").classList.remove("failedHUE")
+  document.querySelector("#info").style.display = "none"
   state.attempTime = 0
   updateCounters()
 }
@@ -95,6 +96,7 @@ function fail(point){
 	save()
   aura.drawBLOOD(point)
   document.querySelector("#aura").classList.add("failedHUE")
+  document.querySelector("#info").style.display = "block"
   updateCounters()
 }
 
@@ -105,7 +107,6 @@ function setupCanvas(){
     ctx.drawImage(img1,0,0,pathCanvas.clientWidth, pathCanvas.clientHeight)
   }
   img1.src = options.pathImg
-
 
   let ctx2 = document.querySelector("#display").getContext("2d")
   const img2 = new Image()

@@ -137,5 +137,4 @@ function moveCounters(){
     el.left = ""
     el.bottom = ""
   }
-
 }

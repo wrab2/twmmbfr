@@ -9,11 +9,13 @@ function setupLocalStorage() {
 	Object.assign(state, savedState)
 	if(!state.failed){
 		pause(true)
+  	document.querySelector("#info").style.display = "none"
 	}
 }
 
 function save(){
 	localStorage.setItem(
 		options.localStorageKey, 
-		JSON.stringify(state))
+		JSON.stringify(state)
+	)
 }
