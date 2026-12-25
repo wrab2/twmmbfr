@@ -11,13 +11,14 @@ let state = {
   failed: false,
   lastCoordinates: 0,
   paused: false,
+  won: false,
   attempTime:0,
   bestTime:0,
   playtime: 0,
   fails: 0,
 }
 function interpolate(e) {
-  if (state.paused) return
+  if (state.paused || state.won) return
   let coordinates = [Math.floor(e.offsetX), Math.floor(e.offsetY)]
 
   //check for starting
@@ -76,7 +77,9 @@ function probe(point){
     x>0&&
     y>0
   ){
-    alert("winner")
+    alert("winner!\n"+ "time: "+ formatTime(state.attempTime))
+    state.won = true
+    state.bestTime = state.attempTime
   }
 }
 
@@ -123,7 +126,7 @@ function adjustSize(){
 window.addEventListener("resize", (e)=>adjustSize())
 
 function mainLoop(){
-  if(!state.paused && !state.failed){
+  if(!state.paused && !state.failed && !state.won){
     state.playtime+=1
     state.attempTime+=1
     save()
