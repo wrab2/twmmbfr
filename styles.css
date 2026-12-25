@@ -1,3 +1,7 @@
+@font-face {
+  font-family: PoetsenOne;
+  src: url(media/PoetsenOne-Regular.woff2);
+}
 body {
   background-color: gray;
   margin: 0;
@@ -47,4 +51,28 @@ canvas {
   to {
     rotate: 420deg;
   }
+}
+
+#counters {
+  position: absolute;
+  z-index: 5;
+  color: rgb(0, 255, 255);
+  font-family: PoetsenOne;
+  background-color: #0000005d;
+  border-radius: 10px;
+  padding: 10px;
+}
+#this_att_timer {
+  font-size: 30px;
+  width: 200px;
+  display: flex;
+  justify-content: flex-end;
+}
+#counters > div:nth-child(n+2){
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 200px;
+  
+  font-weight: 700;
 }

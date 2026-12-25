@@ -4,6 +4,12 @@
   <link rel="stylesheet" href=styles.css>
 </head>
 <body>
+  <div id="counters" onpointerover="moveCounters()" style="right: 10px; top: 10px;">
+    <div id="this_att_timer">111h 11m 11s</div>
+    <div><span>best time</span><span id="bt_counter">00h 00m 00s</span></div>
+    <div><span>playtime</span> <span id="pt_counter">00h 00m 00s</span></div>
+    <div><span>fails:</span>   <span id="f_counter">0</span>           </div>
+  </div>
   <img id="pause_indication" src="media/pause_indication.png">
   <canvas id="aura" width="1920" height="1080"></canvas>
   <canvas id="display" width="1920" height="1080"></canvas>

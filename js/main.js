@@ -9,13 +9,17 @@ const options = {
 }
 let state = {
   failed: false,
-  lastCoordinates: undefined,
+  lastCoordinates: 0,
   paused: false,
+  attempTime:0,
+  bestTime:0,
+  playtime: 0,
+  fails: 0,
 }
 function interpolate(e) {
   if (state.paused) return
   let coordinates = [Math.floor(e.offsetX), Math.floor(e.offsetY)]
-  
+
   //check for starting
   if(state.failed){
     let x = coordinates[0]-options.start[0]
@@ -31,7 +35,7 @@ function interpolate(e) {
     return
   }
 
-  if (state.lastCoordinates === undefined) state.lastCoordinates = coordinates
+  if (state.lastCoordinates === 0) state.lastCoordinates = coordinates
   const diff = [
     coordinates[0]-state.lastCoordinates[0],
     coordinates[1]-state.lastCoordinates[1]
@@ -77,18 +81,21 @@ function probe(point){
 }
 
 function beginAttempt(){
- state.failed = false
- aura.reset()
- document.querySelector("#aura").classList.remove("failedHUE")
+  state.failed = false
+  aura.reset()
+  document.querySelector("#aura").classList.remove("failedHUE")
+  state.attempTime = 0
+  updateCounters()
 }
 
 function fail(point){
   state.failed = true
-  state.lastCoordinates = undefined
-  clearInterval(saveLoop)
-	save({from: "fail"})
+  state.lastCoordinates = 0
+  state.fails++
+	save()
   aura.drawBLOOD(point)
   document.querySelector("#aura").classList.add("failedHUE")
+  updateCounters()
 }
 
 function setupCanvas(){
@@ -108,8 +115,18 @@ function setupCanvas(){
   img2.src = options.displayImg
 }
 
+function mainLoop(){
+  if(!state.paused && !state.failed){
+    state.playtime+=1
+    state.attempTime+=1
+    save()
+  }
+  updateCounters()
+}
+
 function init(){
   setupLocalStorage()
   setupCanvas()
-  setInterval(()=>{save({from: "loop"})},3000)
+  updateCounters()
+  setInterval(()=>{mainLoop()},1000)
 }

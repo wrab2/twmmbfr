@@ -12,11 +12,7 @@ function setupLocalStorage() {
 	}
 }
 
-function save(param){
-	if(param.from === "loop"){
-		if(state.failed || state.paused) return
-	}
-	console.log(state)
+function save(){
 	localStorage.setItem(
 		options.localStorageKey, 
 		JSON.stringify(state))

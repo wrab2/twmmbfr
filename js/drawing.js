@@ -98,3 +98,44 @@ class Aura {
   }
 }
 let aura = new Aura
+
+function formatTime(time){
+  let hour=0
+  let minute=0
+  let second=0
+
+  if(time>=3600)hour = Math.floor(time/3600)
+  if(time>=60) minute = Math.floor((time%3600)/60)
+  second = time%60
+
+  let out = ""
+  if(hour>0) out+= String(hour) + "h "
+  if(minute>0 || hour>0) {
+    out+= ("00"+String(minute)).substr(-2) +"m "
+  }
+  out+= ("00"+String(second)).substr(-2) +"s"
+  return out
+}
+
+function updateCounters(){
+  document.getElementById("this_att_timer").textContent = formatTime(state.attempTime)
+  document.getElementById("bt_counter").textContent = state.bestTime?formatTime(state.bestTime):"--:--"
+  document.getElementById("pt_counter").textContent = formatTime(state.playtime)
+  document.getElementById("f_counter").textContent = state.fails
+}
+
+function moveCounters(){
+  let el = document.querySelector("#counters").style
+  if(el.top === "10px"){
+    el.top = ""
+    el.right = ""
+    el.left = "10px"
+    el.bottom = "10px"
+  } else {
+    el.top = "10px"
+    el.right = "10px"
+    el.left = ""
+    el.bottom = ""
+  }
+
+}
