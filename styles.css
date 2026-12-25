@@ -2,10 +2,16 @@
   font-family: PoetsenOne;
   src: url(media/PoetsenOne-Regular.woff2);
 }
+
+:root {
+ --scale:1;
+}
 body {
   background-color: gray;
   margin: 0;
   padding: 0;
+  max-width: min(1920px, 100vw);
+  max-height: min(1080px, 100vh);
 }
 canvas {
   margin: 0;
@@ -13,6 +19,8 @@ canvas {
   position: absolute;
   top: 0;
   left: 0;
+  transform-origin: 0 0;
+  transform: scale(var(--scale));
 }
 #path {
   opacity: 0;

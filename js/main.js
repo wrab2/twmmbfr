@@ -115,6 +115,12 @@ function setupCanvas(){
   img2.src = options.displayImg
 }
 
+function adjustSize(){
+  let scale = Math.min(window.innerWidth/1920, window.innerHeight/1080)
+  document.documentElement.style.setProperty("--scale", scale)
+}
+window.addEventListener("resize", (e)=>adjustSize())
+
 function mainLoop(){
   if(!state.paused && !state.failed){
     state.playtime+=1
@@ -127,6 +133,7 @@ function mainLoop(){
 function init(){
   setupLocalStorage()
   setupCanvas()
+  adjustSize()
   updateCounters()
   setInterval(()=>{mainLoop()},1000)
 }
